@@ -26,15 +26,18 @@ if %mins% lss 10 (set "timestr=%hours%:0%mins%") else (set "timestr=%hours%:%min
 REM Show current status briefly
 echo [%date% %time%] Battery: %charge%%% - Time left: %timestr% min
 
-REM Alert if low battery (not charging, runtime low)
+REM Alert if low battery (<20% and discharging)
 if %charge% lss 20 if %runtime% geq 1 (
-    powershell -NoProfile -Command "& {[System.Windows.Forms.NotifyIcon]::new().Visible=$true; [System.Windows.Forms.NotifyIcon]::new().Icon=[System.Drawing.SystemIcons]::Warning; [System.Windows.Forms.NotifyIcon]::new().ShowBalloonTip(10000, 'Low Battery Alert!', 'Battery at %charge%%% - ~%timestr% left! Buddy, put the charger on NOW!', [System.Windows.Forms.ToolTipIcon]::Warning)}" [web:16]
+    msg * "LOW BATTERY! %charge%%% left (%timestr% remaining). Plug in charger NOW!"
 )
 
 REM Alert if full (100%)
 if %charge%==100 (
-    powershell -NoProfile -Command "& {[System.Windows.Forms.NotifyIcon]::new().Visible=$true; [System.Windows.Forms.NotifyIcon]::new().Icon=[System.Drawing.SystemIcons]::Information; [System.Windows.Forms.NotifyIcon]::new().ShowBalloonTip(10000, 'Battery Full!', 'Battery is up 100%! Unplug the charger to avoid overcharge.', [System.Windows.Forms.ToolTipIcon]::Info)}" [web:16]
+    msg * "BATTERY FULL! 100 percent charged. Safe to unplug charger."
 )
+
+
+
 
 timeout /t 30 /nobreak >nul
 goto loop
