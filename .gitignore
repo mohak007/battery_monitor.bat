@@ -1,0 +1,5 @@
+echo "My Music/
+My Pictures/
+My Videos/
+desktop.ini
+Thumbs.db" > .gitignore
